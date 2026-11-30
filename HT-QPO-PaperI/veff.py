@@ -4,33 +4,6 @@ veff.py
 Hartle-Thorne metric components (equatorial plane) and the effective
 potential for equatorial geodesics in a stationary axisymmetric spacetime.
 
-v2 CHANGES
-----------
-1. The metric is now the SAME one used by orbits.py / qpo.py
-   (ht_full.HTExterior).  The old class re-implemented the Abramowicz et
-   al. (2003) expressions with a dimensionally inconsistent term
-   (r^2 - 2M in A1) and had no g_rr.
-
-2. The old "Veff = g_tt + 2 Omega g_tphi + Omega^2 g_phiphi" with
-   Omega = Omega(r) is just -1/(u^t)^2 along the circular-orbit family.
-   It has no extremum at the ISCO, so d2V/dr2 never signalled stability.
-   Veff is now the true radial effective potential at fixed angular
-   momentum L,
-
-        V(r; L) = E_+(r, L)
-                = [ -g_tphi L + sqrt( Delta (L^2 + g_phiphi) ) ] / g_phiphi,
-        Delta   = g_tphi^2 - g_tt g_phiphi ,
-
-   i.e. the energy at which a particle with angular momentum L has
-   dr/dtau = 0.  Allowed motion: E >= V(r; L).  Circular orbits sit at
-   dV/dr = 0, are stable if d2V/dr2 > 0, and at the ISCO
-   dV/dr = d2V/dr2 = 0.
-
-   Signature kept: veff(metric, r) still works; when no L is given the
-   ISCO angular momentum L_isco of the metric is used, so the plotted
-   curve has its inflection point exactly at r_ISCO, as the plots marking
-   r_ISCO imply.
-
 Sign convention: q = Q/M^3 in the Geroch-Hansen sense (Kerr: q = -j^2,
 oblate NS: q < 0), as returned by ht_full.HTModel.
 """
