@@ -15,12 +15,7 @@ Optional:
     --outdir  output directory       (default qpo_out)
     --plots   also generate PNG plots via plots.py
 
-v3: --mass is the TOTAL mass of the rotating star (M_TOV + delta M); the
-central density is found by ht_common.solve_rho_c_for_mass on the stable
-branch.  The inner edge is max(R_eq, r_ISCO) in the exterior coordinate;
-the "ISCO" row (nu_r = 0) is written only if a real ISCO lies outside the
-star, otherwise the first row is the stellar surface.  The nodal
-precession is labelled nu_nod (it includes the quadrupole precession).
+.
 """
 
 import argparse
