@@ -9,30 +9,7 @@ from the SAME Hartle-Thorne exterior metric that orbits.py / veff.py use.
     Delta_nu = nu_r
     nu_nod   = nu_phi - nu_theta        (HBO ~ 2 nu_nod)
 
-v3: the nodal precession is returned as 'nu_nod'.  It is NOT pure
-Lense-Thirring (the spin-induced quadrupole drives a retrograde classical
-precession), so the old key 'nu_LT' is kept only as an alias of 'nu_nod'
-for backward compatibility.  New helper find_inner_edge_km() tells whether
-the inner edge of the disc is the ISCO or the stellar surface.
 
-v2 CHANGE
----------
-The old version used closed-form "Kerr + ad-hoc q" expressions
-(fac_r = 1 - 6/x + 8j/x^1.5 - 3j^2/x^2 - q/x^3, Omega_phi without any q).
-Those do not have the right quadrupole scaling (a Newtonian quadrupole
-enters at q/x^2, not q/x^3), Omega_phi had no quadrupole term at all, and
-they were not the epicyclic frequencies of the metric used for the
-particle orbits.  Here the three frequencies are obtained exactly (to
-O(j^2, q)) from the metric:
-
-    Omega_phi  : circular-orbit condition  g_tt' + 2 Omega g_tphi' + Omega^2 g_phiphi' = 0
-    kappa_r^2  = +H_rr     / (2 g_rr)     (proper time, E and L fixed)
-    kappa_th^2 = +H_thth   / (2 g_thth)
-    H(r,th;E,L) = (g_pp E^2 + 2 g_tp E L + g_tt L^2) / (g_tt g_pp - g_tp^2)
-
-and divided by u^t to give coordinate-time frequencies.  Public API
-(qpo_at_radius, qpo_table, find_isco_km, find_radius_for_nu2,
-kerr_ht_angular, _fac_r, _fac_t) is unchanged.
 
 Sign convention: q = Q/M^3 in the Geroch-Hansen sense (Kerr: q = -j^2,
 oblate neutron star: q < 0), exactly as produced by ht_full.HTModel.
