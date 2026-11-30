@@ -1,16 +1,8 @@
 """
 plot_style.py -- common figure style for the HT QPO paper.
 
-Computer Modern fonts (bundled with Matplotlib, no LaTeX needed), bold tick
-labels, labels in math mode, thick axes, major and minor ticks inward on all
-four sides.
 
-    import plot_style as ps
-    ps.use()
-    fig, ax = plt.subplots()
-    ...
-    ax.set_xlabel(ps.lab(r'\\nu_{\\phi}', 'Hz'))
-    ps.finish(ax)
+    
 """
 import logging
 
