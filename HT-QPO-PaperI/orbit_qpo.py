@@ -3,29 +3,6 @@
 orbit_qpo.py -- a test-particle orbit around a Hartle-Thorne star and the
 QPO peaks of a hot spot moving on it.
 
-Physics
--------
-* Star: HT model (O(Omega^2)) of a given EOS, total mass M and spin nu_s.
-* Orbit: timelike geodesic of the HT exterior, started on the equator with a
-  small radial kick (eccentricity) and a small tilt (inclination).  It is a
-  circular orbit plus the two epicyclic oscillations, so in the inertial frame
-      the pericentre advances at  nu_per = nu_phi - nu_r ,
-      the orbital plane precesses at nu_nod = nu_phi - nu_theta .
-  The orbit starts at r0 with the velocity of the circular orbit plus a
-  small radial kick, so to first order in the kick it oscillates about r0,
-  and the epicyclic frequencies are evaluated at r0 (the time-averaged
-  radius <r> is printed as a check).  Matching L_z to an equatorial
-  circular orbit would be wrong here: for a tilted orbit L_z = L cos(iota),
-  and near the ISCO, where L(r) is flat, a small deficit in L_z moves the
-  matched radius far inside the orbit.
-* Hot spot: bolometric flux F ~ g^4 with the redshift factor
-      g = 1 / [u^t (1 - n.v)],      v = dx/dt (coordinate velocity, c = 1),
-  for a distant observer in direction n (inclination i_obs to the spin axis).
-  Light bending is neglected; the Roemer delay t_obs = t - n.x is included.
-  g^4 is a non-linear function of the orbit, so its power spectrum contains
-  the orbital frequency and the combination frequencies, among them the
-  RPM QPOs nu_U = nu_phi, nu_L = nu_per and nu_nod.
-
 Usage
 -----
     python3 orbit_qpo.py --eos eos/IOPB --mass 1.922 --spin 363 \
