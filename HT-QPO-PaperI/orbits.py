@@ -3,24 +3,6 @@
 orbits.py
 
 Particle orbits in the Hartle-Thorne spacetime.
-
-v2 (physics-corrected)
-----------------------
-  * metric: full Hartle-Thorne exterior (ht_full.HTExterior) incl. g_rr,
-    g_thth and the K*Q2^1 term -- same metric as qpo.py / veff.py
-  * 4-velocity properly normalised (u.u = -1), inclination = orbit tilt,
-    optional radial kick (--ecc) so a periastron rosette really appears
-  * vectorised Christoffels, 4th-order derivatives
-  * x-y projection r sin(th); phase colouring consistent with colourbar
-  * conservation plot shows the actual drift of E, L_z and u.u
-  * new plots: radial motion, effective potential, E(r)/L(r), Poincare
-    section, FFT frequency check against qpo.py (nu_phi, nu_r, nu_theta)
-
-Neutron-star image placed at the centre, auto-cropped only against
-fully transparent borders, sized to fill_fraction * r_star.
-Accretion-disc fog drawn as a translucent red -> tomato -> brown
-annulus outside the ISCO.  Blue dotted ISCO circle.
-Azimuthal-phase colorbar.
 """
 
 import argparse
