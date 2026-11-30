@@ -13,12 +13,7 @@ Shared helpers for the Hartle-Thorne QPO code base (new in v3).
     precompute_grid(...)                (M, spin) -> j, q, R_eq, ... table
     convert_rmf_table(...)              MeV fm^-3 tables -> cgs columns
 
-Code fixes 2, 4, 7, 9 of the paper plan live here; every plotting script
-now uses solve_ht_mass instead of its own private bisection.
 
-Mass convention: "mass" everywhere means the gravitational mass of the
-ROTATING star, M_rot = M_TOV(rho_c) + delta M(rho_c, spin).  At spin = 0
-this is the TOV mass.
 """
 
 import os
