@@ -10,33 +10,8 @@ Full Hartle-Thorne slow-rotation neutron star.
     * Equatorial / polar radius of the rotating surface
     * Exterior HT metric      -> g_tt, g_tphi, g_phiphi, g_rr, g_thth
 
-References:
-    Hartle (1967) ApJ 150, 1005
-    Hartle & Thorne (1968) ApJ 153, 807
-    Berti, White, Maniopoulou & Bruni (2005) MNRAS 358, 923
 
-v3 CHANGES (code fixes 1, 3, 5 of the paper plan)
--------------------------------------------------
-1. NEW l = 0 sector.  The spin-induced mass shift
-        delta M = m0(R) + J^2 / R^3
-   is now computed, and the exterior metric uses the TOTAL mass
-        M_rot = M_TOV + delta M,
-   so j = J / M_rot^2 and q = Q / M_rot^3.  The equatorial radius of the
-   rotating star (coordinate and circumferential) and the polar radius are
-   computed from xi_0, xi_2 (Hartle 1967).  HTModel.r_surface is the
-   equatorial coordinate radius, i.e. the inner edge to compare with r_ISCO
-   in the SAME radial coordinate as the exterior metric.
-   Pass include_l0=False to recover the v2 behaviour (TOV mass).
-
-3. The interior ODE coefficients are now CubicSpline interpolants built
-   once (the v2 right-hand sides looked up the nearest grid point with
-   np.argmin: piecewise-constant coefficients and O(N) cost per call).
-   nu' is evaluated analytically, nu' = 2 (m + 4 pi r^3 P) / (r (r - 2m)).
-
-5. The frame-dragging result now also carries jbar(r) on its grid, so
-   the enclosed angular momentum J(r) = r^4 jbar dW/dr / 6 can be plotted
-   correctly inside the star.
-
+    
 Attributes of HTModel (all lengths in km, geometric units):
     M_geo, M_solar     total (rotating) mass   <- used by the exterior
     M0_geo, M0_solar   non-rotating TOV mass at the same rho_c
@@ -46,6 +21,11 @@ Attributes of HTModel (all lengths in km, geometric units):
     R_eq_circ_km       equatorial circumferential radius (compare to NICER)
     R_pol_km           polar coordinate radius
     J_geo, I_geo, Q_geo, j, q
+
+    References:
+    Hartle (1967) ApJ 150, 1005
+    Hartle & Thorne (1968) ApJ 153, 807
+    Berti, White, Maniopoulou & Bruni (2005) MNRAS 358, 923
 """
 
 import numpy as np
