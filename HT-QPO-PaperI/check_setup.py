@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
 """
 check_setup.py -- check that this computer can run the HT QPO code.
-
-    python check_setup.py
-
-It checks the Python and package versions, the shipped data files, the
-fonts and math labels used in the figures, and computes the QPO
-frequencies of one star.  It takes a few seconds and writes nothing except
-a test figure in a temporary folder.
 """
 import os
 import sys
