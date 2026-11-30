@@ -5,39 +5,9 @@ qpo_grid_fit.py
 Fast, deterministic grid fitter for kHz / low-frequency QPOs in the
 relativistic precession model (RPM) on the Hartle-Thorne (HT) spacetime.
 
-It uses the SAME tables and likelihood ingredients as qpo_fit.py
-(FreqTable, StarTable, QPOSource), so the two codes can be cross-checked:
-qpo_fit.py samples with Bilby/dynesty, this script integrates the posterior
-on a grid (no sampler noise, evidence by direct quadrature, ~1 min per
-source and EOS on one core).  Use it to explore; use qpo_fit.py for the
-final, sampled posteriors.
 
----------------------------------------------------------------------------
-MODEL  (identical to qpo_fit.py except for the scatter option)
----------------------------------------------------------------------------
-  nu_U = nu_phi(r),  nu_L = nu_phi - nu_r,  nu_LF (HBO) = 2 nu_nod = 2 (nu_phi - nu_theta)
 
-Each QPO set i comes from its own radius x_i = r_i/M, marginalised with a
-uniform prior on [x_in, x_max], x_in = max(R_eq/M, x_ISCO):
 
-  L_i = 1/(x_max - x_in) Int dx  prod_k N(d_ik | m_k(x), s_ik^2)
-
-Scatter (choose with --scatter):
-  frac : s_ik^2 = sigma_ik^2 + (eta d_ik)^2       [default; eta log-uniform]
-  abs  : s_ik^2 = sigma_ik^2 + sigma_int^2         [as in qpo_fit.py]
-A fractional scatter is the natural choice when kHz QPOs (~10^3 Hz) and the
-LF QPO / HBO (~10-50 Hz) are fitted together: an additive scatter large
-enough to absorb kHz residuals would make the LF QPO uninformative.
-
-Modes
-  eos   parameters per source: M, nu_s (fixed if its prior width < 5 Hz), eta
-  free  parameters per source: M, j, Qbar (q = -Qbar j^2), eta;
-        --qbar-fixed 1 gives the Kerr-like (q = -j^2) analysis.
-
-Priors: M ~ U(M_min, M_max); nu_s ~ U(spin_lo, spin_hi) if unknown;
-        eta ~ LogU(eta_min, eta_max); j ~ U(0, 0.45); Qbar ~ U(1, 12).
-Where an EOS cannot support (M, nu_s), the likelihood is zero (this enters
-the evidence, exactly as in qpo_fit.py).
 
 ---------------------------------------------------------------------------
 USAGE
