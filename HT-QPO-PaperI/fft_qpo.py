@@ -13,30 +13,7 @@ Uses only the existing code base:
     eos_loader.EOS, ht_full.HTModel, qpo.{find_isco_km, qpo_at_radius,
     circular_orbit}, orbits.{HTMetricFull, integrate_geodesic},
     run_qpo.{solve_rho_c_for_mass, solve_rho_c_for_radius}
-
-What is done
-------------
-1. A small-amplitude geodesic (radial kick --ecc, inclination --inc-deg) is
-   integrated with orbits.integrate_geodesic (Christoffel form, DOP853).
-2. Its GUIDING radius R_gc is found: the circular orbit with the same L_z
-   (epicyclic theory predicts the frequencies there, not at the start radius).
-3. The orbit is resampled on a uniform coordinate-time grid (cubic spline) and
-   Fourier transformed (Hann window, parabolic peak interpolation):
-        r(t)             -> nu_r
-        cos(theta)(t)    -> nu_theta
-        r sin(th) e^{i phi}  -> nu_phi and the sideband nu_phi - nu_r = nu_per
-4. Direct (non-FFT) cross-checks of the precessions, which need far less time
-   than 1/nu_nod:  nu_per from successive pericentres, nu_nod from the phase
-   of the orbital-angular-momentum vector l_x + i l_y.
-5. Everything is compared with qpo.qpo_at_radius at R_gc, over a scan of radii.
-
-Outputs (in --outdir)
-    fft_spectra.png          spectra of r(t), cos(theta)(t), x+iy  + table
-    fft_qpo_view.png         the three RPM QPOs read off the spectra
-    fft_scan.png / .dat      FFT vs RPM over radius (+ residuals)
-    fft_qpo_correlation.png  geodesic points on the (nu_1, nu_2) and
-                             (nu_1, nu_HBO) planes, with the RPM curves
-    fft_amplitude_test.png   (--amp-test) finite-amplitude shift of the peaks
+    
 
 Usage
     python3 fft_qpo.py --eos eos/eosAU --mass 1.8 --spin 400 --outdir fft_out
