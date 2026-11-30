@@ -7,42 +7,7 @@ model (RPM) in the Hartle-Thorne spacetime, built on the existing code base
 (ht_full, ht_common, qpo).  Bilby + dynesty, corner plots, posterior
 predictive checks, EOS evidences and Bayes factors, optional NICER terms.
 
----------------------------------------------------------------------------
-MODEL
----------------------------------------------------------------------------
-For one source with QPO detections i = 1..N (any of nu_U, nu_L, nu_HBO may
-be missing in a row):
 
-    nu_U = nu_phi(r),  nu_L = nu_per(r) = nu_phi - nu_r,
-    nu_HBO = 2 nu_nod(r) = 2 (nu_phi - nu_theta)
-
-Each detection comes from its own (unknown) radius x_i = r_i / M, which is
-marginalised with a uniform prior on [x_in, x_max]:
-
-    L_s = prod_i  1/(x_max - x_in) Int dx  prod_k N(d_ik | m_k(x), s_ik^2 + sigma_int^2)
-
-x_in = max(R_eq/M, x_ISCO) is the inner edge (stellar surface or ISCO).
-sigma_int is an intrinsic scatter (QPO widths + RPM model error); a large
-sigma_int is itself a statement about how well the RPM fits.
-
-Two modes
-  eos   : the star is fixed by (EOS, M, nu_s).  j, q, R_eq follow from the HT
-          solution (ht_full) -> parameters per source: M, nu_s, sigma_int.
-          One run per EOS -> evidence Z_EOS -> Bayes factors.
-  free  : EOS-agnostic.  Parameters per source: M, j, Qbar (q = -Qbar j^2),
-          sigma_int.  Inner edge = ISCO (surface unknown).  Gives the M-j
-          degeneracy that each EOS line j(M, nu_s) must cross.
-
-Speed (no ODE in the likelihood):
-  * frequency table: M Omega_phi x^{3/2}, Omega_r^2/Omega_phi^2,
-    Omega_theta^2/Omega_phi^2 on a (j, q, x) grid with M = 1, computed once
-    from qpo._epi_signed (the same metric derivatives as qpo.py);
-    frequencies scale as 1/M.
-  * star table per EOS: one HTModel per rho_c along the stable branch at a
-    reference spin nu_ref.  HT is a perturbation in Omega, so at any spin
-        J ~ nu,  Q ~ nu^2,  delta M ~ nu^2,  R_eq - R ~ nu^2   (exact in HT),
-    and M_rot(rho_c, nu) = M_TOV + dM_ref (nu/nu_ref)^2 is inverted by
-    interpolation.  Both tables are cached in qpo_fit_cache/.
 
 ---------------------------------------------------------------------------
 USAGE
@@ -66,32 +31,7 @@ USAGE
   # 5. EOS-agnostic M-j-Qbar fit
   python3 qpo_fit.py fit --config sources.json --mode free
 
-Config (JSON):
-  {
-    "sources": [
-      {"name": "4U1636", "data": "data/4U1636.csv", "spin": [581.0, 1.0]},
-      {"name": "4U1728", "data": "data/4U1728.csv", "spin": [363.0, 1.0]},
-      {"name": "4U1820", "data": "data/4U1820.csv", "spin": null}
-    ],
-    "nicer": [
-      {"name": "J0740", "samples": "nicer/J0740.txt", "spin": 346,
-       "mass_prior": [2.08, 0.07]},
-      {"name": "J0437", "samples": "nicer/J0437.txt", "spin": 174,
-       "mass_prior": [1.418, 0.037]},
-      {"name": "J0030", "samples": "nicer/J0030.txt", "spin": 205}
-    ]
-  }
-  "spin": [mean, sigma] -> truncated Gaussian prior; null -> Uniform(200, 750).
-  NICER sample files: two columns M [Msun], R_eq [km] (equal-weight samples).
 
-Data CSV (header required, any subset of columns, NaN = missing):
-  nu_L,sig_L,nu_U,sig_U,nu_HBO,sig_HBO
-
-Outputs (in --outdir/<label>/):
-  bilby result (.json), bilby corner, corner with derived parameters
-  (j, q/j^2, R_eq, r_in, nu_U at the inner edge), posterior predictive
-  plots, summary.txt, summary.tex; for several EOSs: evidence table
-  (evidence.txt/.tex), Bayes-factor plot, mass-posterior comparison.
 """
 
 import argparse
