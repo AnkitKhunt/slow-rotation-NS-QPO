@@ -11,11 +11,6 @@ figures.py -- all figures and tables of Paper I (slow rotation, HT).
     fig_corner.pdf     4U 1728-34, EOS-free fit (M, j, Qbar, I)
     tab_eos.tex, tab_fits.tex
 
-Inputs: qpo_fit_cache/ (frequency and star tables), results/orbit.npz
-(orbit_qpo.py), grid_fit_out/ (qpo_grid_fit.py) and the Bilby posterior of
-the EOS-free 4U 1728-34 fit (qpo_fit.py).
-
-Usage:  python3 figures.py [--out paper_out] [--only stars,orbit,...]
 """
 import argparse
 import glob
